@@ -1,0 +1,1921 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Wedding of Akbar &amp; Lia — 25 &amp; 26 Desember 2026</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Cormorant Garamond & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    colors: {
+                        warmCream: '#FAF7F2',
+                        pureIvory: '#FFFFFF',
+                        softCharcoal: '#2C2A29',
+                        champagneGold: '#B08D57',
+                        champagneDeep: '#8F6F3E',
+                        mutedStone: '#6E685F',
+                        sandBorder: '#E7DEC8',
+                        softSand: '#F2ECE1',
+                    }
+                }
+            }
+        };
+    </script>
+
+    <style>
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FAF7F2;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #B08D57;
+            border-radius: 9999px;
+        }
+
+        .bg-dot-pattern {
+            background-image: radial-gradient(#B08D57 0.7px, transparent 0.7px);
+            background-size: 26px 26px;
+        }
+
+        @keyframes spinSlow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .animate-spin-slow {
+            animation: spinSlow 9s linear infinite;
+        }
+    </style>
+</head>
+<body class="bg-warmCream text-softCharcoal font-sans antialiased selection:bg-champagneGold/25 selection:text-softCharcoal overflow-x-hidden">
+
+    <!-- ==================== TOAST NOTIFIKASI ==================== -->
+    <div id="toast-banner" role="status" aria-live="polite" class="fixed top-5 left-1/2 -translate-x-1/2 z-[110] pointer-events-none opacity-0 -translate-y-3 transition-all duration-300 max-w-[92vw]">
+        <div class="bg-softCharcoal text-pureIvory px-4 py-3 rounded-2xl shadow-xl border border-champagneGold/50 flex items-center gap-2.5 text-xs sm:text-sm">
+            <i data-lucide="check-circle-2" class="w-4 h-4 text-champagneGold shrink-0"></i>
+            <span id="toast-text">Perubahan berhasil disimpan!</span>
+        </div>
+    </div>
+
+    <!-- ==================== AUDIO ELEMENT UNTUK MP3 KUSTOM ==================== -->
+    <audio id="custom-audio-player" loop preload="auto"></audio>
+
+    <!-- ==================== SAMPUL PEMBUKA (COVER) ==================== -->
+    <section id="cover-screen" class="fixed inset-0 z-50 bg-warmCream flex flex-col items-center justify-between p-5 sm:p-8 text-center transition-all duration-700 overflow-y-auto">
+        <div class="absolute inset-0 bg-dot-pattern opacity-20 pointer-events-none"></div>
+        <div class="absolute inset-3 sm:inset-6 border border-champagneGold/35 rounded-3xl pointer-events-none"></div>
+        <div class="absolute inset-5 sm:inset-8 border border-champagneGold/20 rounded-2xl pointer-events-none"></div>
+
+        <!-- Baris Atas Sampul: Status Simpan & Tombol Edit -->
+        <div class="relative z-10 w-full max-w-lg flex flex-wrap items-center justify-between gap-2 pt-1">
+            <span id="save-status-badge-cover" class="inline-flex items-center gap-1.5 text-[11px] bg-pureIvory/90 text-mutedStone px-3 py-1.5 rounded-full border border-sandBorder shadow-2xs">
+                <span class="w-2 h-2 rounded-full bg-emerald-600"></span>
+                <span>Tersimpan di Perangkat</span>
+            </span>
+
+            <button type="button" onclick="openSettingsModal('guest')" class="inline-flex items-center gap-1.5 text-xs text-softCharcoal hover:text-champagneDeep bg-pureIvory/90 hover:bg-softSand px-3.5 py-2 rounded-full border border-champagneGold/35 transition shadow-2xs cursor-pointer">
+                <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5 text-champagneGold"></i>
+                <span>Edit Tamu &amp; Pengaturan</span>
+            </button>
+        </div>
+
+        <!-- Konten Tengah Sampul -->
+        <div class="relative z-10 my-auto py-5 max-w-md w-full flex flex-col items-center">
+            <!-- Bingkai Foto / Monogram Sampul -->
+            <div class="w-32 h-40 sm:w-36 sm:h-44 rounded-t-full rounded-b-2xl border-2 border-champagneGold/50 p-1.5 mb-5 bg-pureIvory shadow-md overflow-hidden">
+                <img id="cover-photo-preview" src="" alt="Foto Sampul Akbar & Lia" class="w-full h-full object-cover rounded-t-full rounded-b-xl hidden">
+                <div id="cover-monogram-box" class="w-full h-full rounded-t-full rounded-b-xl bg-gradient-to-b from-softSand to-sandBorder/60 flex flex-col items-center justify-center text-champagneDeep">
+                    <span class="font-serif italic text-3xl sm:text-4xl tracking-wider">A &amp; L</span>
+                    <span class="text-[10px] uppercase tracking-[0.25em] mt-1 text-mutedStone">25.12.26</span>
+                </div>
+            </div>
+
+            <p class="text-[11px] sm:text-xs uppercase tracking-[0.3em] text-champagneDeep font-semibold mb-1.5">
+                The Wedding of
+            </p>
+
+            <h1 class="font-serif text-4xl sm:text-6xl font-semibold text-softCharcoal leading-tight mb-2.5">
+                Akbar <span class="italic font-normal text-champagneGold">&amp;</span> Lia
+            </h1>
+
+            <div class="flex items-center gap-3 text-mutedStone text-xs tracking-[0.18em] uppercase mb-6">
+                <span class="w-7 h-[1px] bg-champagneGold/50"></span>
+                <span>25 – 26 Desember 2026</span>
+                <span class="w-7 h-[1px] bg-champagneGold/50"></span>
+            </div>
+
+            <!-- Kartu Nama Tamu -->
+            <div class="w-full bg-pureIvory/95 border border-champagneGold/35 rounded-2xl p-5 shadow-xs mb-6">
+                <p class="text-xs text-mutedStone mb-1">Kepada Yth. Bapak/Ibu/Saudara/i:</p>
+                <p id="cover-guest-name" class="font-serif text-2xl sm:text-3xl font-semibold text-softCharcoal break-words">
+                    Tamu Undangan
+                </p>
+                <p class="text-[11px] text-mutedStone/85 mt-1.5">
+                    Dengan segala hormat, kami mengundang Anda untuk menghadiri hari bahagia kami.
+                </p>
+            </div>
+
+            <!-- Tombol Buka Undangan -->
+            <button type="button" onclick="openInvitation()" class="group inline-flex items-center justify-center gap-2.5 bg-softCharcoal hover:bg-champagneDeep text-pureIvory font-medium text-sm sm:text-base px-8 py-3.5 rounded-full shadow-lg hover:shadow-xl transition-all duration-300 cursor-pointer">
+                <i data-lucide="mail-open" class="w-4 h-4 text-champagneGold group-hover:text-pureIvory transition-colors"></i>
+                <span>Buka Undangan</span>
+            </button>
+        </div>
+
+        <!-- Keterangan Musik Sampul -->
+        <div class="relative z-10 pb-1 text-[11px] text-mutedStone flex items-center gap-1.5">
+            <i data-lucide="music" class="w-3.5 h-3.5 text-champagneGold"></i>
+            <span id="cover-music-label">Musik Latar: Andra and The Backbone – Sempurna</span>
+        </div>
+    </section>
+
+    <!-- ==================== KONTROL MELAYANG (MUSIK & PENGATURAN) ==================== -->
+    <div id="floating-bar" class="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40 flex flex-col items-end gap-2.5 hidden">
+        <div class="flex items-center gap-2">
+            <span id="save-status-badge-main" class="hidden md:inline-flex items-center gap-1.5 text-[11px] bg-pureIvory/95 text-mutedStone px-3 py-2 rounded-full border border-sandBorder shadow-md">
+                <span class="w-2 h-2 rounded-full bg-emerald-600"></span>
+                <span>Tersimpan di Perangkat</span>
+            </span>
+
+            <button type="button" onclick="openSettingsModal('guest')" class="inline-flex items-center gap-2 bg-pureIvory/95 hover:bg-softSand text-softCharcoal border border-champagneGold/40 px-3.5 py-2.5 rounded-full shadow-lg transition cursor-pointer" title="Pengaturan Undangan">
+                <i data-lucide="sliders-horizontal" class="w-4 h-4 text-champagneGold"></i>
+                <span class="text-xs font-medium">Pengaturan</span>
+            </button>
+        </div>
+
+        <button type="button" id="music-control-btn" onclick="toggleMusicPlayback()" class="inline-flex items-center gap-2.5 bg-softCharcoal/95 hover:bg-softCharcoal text-pureIvory border border-champagneGold/45 pl-2.5 pr-4 py-2 rounded-full shadow-lg transition cursor-pointer">
+            <span class="w-7 h-7 rounded-full bg-champagneGold/20 border border-champagneGold/60 flex items-center justify-center">
+                <i id="music-disc-icon" data-lucide="disc-3" class="w-4 h-4 text-champagneGold"></i>
+            </span>
+            <span class="text-left">
+                <span id="floating-music-title" class="block text-[11px] font-medium leading-tight text-pureIvory">Andra &amp; The Backbone – Sempurna</span>
+                <span id="floating-music-state" class="block text-[10px] leading-tight text-champagneGold">Ketuk untuk memutar</span>
+            </span>
+        </button>
+    </div>
+
+    <!-- ==================== KONTEN UTAMA UNDANGAN ==================== -->
+    <main id="invitation-content" class="hidden">
+
+        <!-- 1. HERO & HITUNG MUNDUR -->
+        <header class="relative min-h-[86vh] flex flex-col items-center justify-center text-center px-5 py-20 bg-gradient-to-b from-softSand/75 via-warmCream to-warmCream">
+            <div class="absolute inset-0 bg-dot-pattern opacity-15 pointer-events-none"></div>
+
+            <div class="relative z-10 max-w-2xl mx-auto flex flex-col items-center">
+                <span class="text-xs uppercase tracking-[0.28em] text-champagneDeep font-semibold mb-3">
+                    Undangan Pernikahan
+                </span>
+
+                <h2 class="font-serif text-5xl sm:text-7xl font-semibold text-softCharcoal leading-tight mb-4">
+                    Akbar <span class="italic font-normal text-champagneGold">&amp;</span> Lia
+                </h2>
+
+                <p class="text-xs sm:text-sm text-mutedStone max-w-md mx-auto leading-relaxed mb-8">
+                    “Dan di antara tanda-tanda (kebesaran)-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu cenderung dan merasa tenteram kepadanya.”
+                    <span class="block mt-1.5 font-serif italic text-base text-champagneDeep font-semibold">(QS. Ar-Rum: 21)</span>
+                </p>
+
+                <!-- Countdown Timer -->
+                <div class="w-full max-w-md bg-pureIvory border border-champagneGold/35 rounded-3xl p-5 sm:p-6 shadow-xs mb-7">
+                    <p class="text-[11px] uppercase tracking-[0.22em] text-mutedStone mb-3.5">Menuju Akad Nikah • 25 Des 2026</p>
+                    <div class="grid grid-cols-4 gap-2 sm:gap-3">
+                        <div class="bg-warmCream border border-sandBorder rounded-2xl py-3 px-1.5">
+                            <span id="cd-days" class="block font-serif text-2xl sm:text-3xl font-bold text-softCharcoal">00</span>
+                            <span class="text-[10px] uppercase tracking-wider text-mutedStone">Hari</span>
+                        </div>
+                        <div class="bg-warmCream border border-sandBorder rounded-2xl py-3 px-1.5">
+                            <span id="cd-hours" class="block font-serif text-2xl sm:text-3xl font-bold text-softCharcoal">00</span>
+                            <span class="text-[10px] uppercase tracking-wider text-mutedStone">Jam</span>
+                        </div>
+                        <div class="bg-warmCream border border-sandBorder rounded-2xl py-3 px-1.5">
+                            <span id="cd-minutes" class="block font-serif text-2xl sm:text-3xl font-bold text-softCharcoal">00</span>
+                            <span class="text-[10px] uppercase tracking-wider text-mutedStone">Menit</span>
+                        </div>
+                        <div class="bg-warmCream border border-sandBorder rounded-2xl py-3 px-1.5">
+                            <span id="cd-seconds" class="block font-serif text-2xl sm:text-3xl font-bold text-champagneDeep">00</span>
+                            <span class="text-[10px] uppercase tracking-wider text-mutedStone">Detik</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="inline-flex items-center gap-2 bg-pureIvory px-4 py-2 rounded-full border border-sandBorder text-xs text-mutedStone shadow-2xs">
+                    <span>Kepada Tamu:</span>
+                    <strong id="main-guest-name" class="text-softCharcoal font-semibold">Tamu Undangan</strong>
+                </div>
+            </div>
+        </header>
+
+        <!-- 2. PROFIL MEMPELAI -->
+        <section class="py-16 sm:py-24 px-5 max-w-4xl mx-auto">
+            <div class="text-center max-w-xl mx-auto mb-12">
+                <p class="font-serif italic text-xl sm:text-2xl text-champagneDeep mb-2">
+                    Assalamu’alaikum Warahmatullahi Wabarakatuh
+                </p>
+                <p class="text-xs sm:text-sm text-mutedStone leading-relaxed">
+                    Dengan memohon rahmat dan ridho Allah Subhanahu Wa Ta’ala, kami mengundang Bapak/Ibu/Saudara/i untuk menghadiri acara pernikahan putra-putri kami:
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-7 sm:gap-10">
+                <!-- Mempelai Pria -->
+                <div class="bg-pureIvory border border-sandBorder rounded-3xl p-7 sm:p-8 text-center shadow-xs">
+                    <div class="relative w-36 h-44 mx-auto mb-5 rounded-t-full rounded-b-2xl border-2 border-champagneGold/45 p-1.5 bg-warmCream overflow-hidden">
+                        <img id="groom-photo-preview" src="" alt="Muhammad Akbar Fitradin" class="w-full h-full object-cover rounded-t-full rounded-b-xl hidden">
+                        <div id="groom-photo-placeholder" class="w-full h-full rounded-t-full rounded-b-xl bg-softSand flex flex-col items-center justify-center text-champagneDeep">
+                            <i data-lucide="user" class="w-9 h-9 mb-1 opacity-75"></i>
+                            <span class="text-[10px] uppercase tracking-widest text-mutedStone">Mempelai Pria</span>
+                        </div>
+                        <button type="button" onclick="openSettingsModal('photos')" class="absolute bottom-2 right-2 bg-softCharcoal/85 hover:bg-champagneDeep text-pureIvory p-1.5 rounded-full transition cursor-pointer" title="Unggah Foto Mempelai Pria">
+                            <i data-lucide="camera" class="w-3.5 h-3.5"></i>
+                        </button>
+                    </div>
+
+                    <span class="text-[11px] uppercase tracking-[0.22em] text-champagneDeep font-semibold">Mempelai Pria</span>
+                    <h3 class="font-serif text-2xl sm:text-3xl font-semibold text-softCharcoal mt-1 mb-3">
+                        Muhammad Akbar Fitradin
+                    </h3>
+                    <div class="w-12 h-[1px] bg-champagneGold/50 mx-auto mb-3"></div>
+                    <p class="text-xs sm:text-sm text-mutedStone leading-relaxed">
+                        Putra dari:<br>
+                        <strong class="text-softCharcoal font-semibold">Bapak Rosidin</strong> &amp; <strong class="text-softCharcoal font-semibold">Ibu Mahdaleni</strong>
+                    </p>
+                </div>
+
+                <!-- Mempelai Wanita -->
+                <div class="bg-pureIvory border border-sandBorder rounded-3xl p-7 sm:p-8 text-center shadow-xs">
+                    <div class="relative w-36 h-44 mx-auto mb-5 rounded-t-full rounded-b-2xl border-2 border-champagneGold/45 p-1.5 bg-warmCream overflow-hidden">
+                        <img id="bride-photo-preview" src="" alt="Lia Fitriani" class="w-full h-full object-cover rounded-t-full rounded-b-xl hidden">
+                        <div id="bride-photo-placeholder" class="w-full h-full rounded-t-full rounded-b-xl bg-softSand flex flex-col items-center justify-center text-champagneDeep">
+                            <i data-lucide="user" class="w-9 h-9 mb-1 opacity-75"></i>
+                            <span class="text-[10px] uppercase tracking-widest text-mutedStone">Mempelai Wanita</span>
+                        </div>
+                        <button type="button" onclick="openSettingsModal('photos')" class="absolute bottom-2 right-2 bg-softCharcoal/85 hover:bg-champagneDeep text-pureIvory p-1.5 rounded-full transition cursor-pointer" title="Unggah Foto Mempelai Wanita">
+                            <i data-lucide="camera" class="w-3.5 h-3.5"></i>
+                        </button>
+                    </div>
+
+                    <span class="text-[11px] uppercase tracking-[0.22em] text-champagneDeep font-semibold">Mempelai Wanita</span>
+                    <h3 class="font-serif text-2xl sm:text-3xl font-semibold text-softCharcoal mt-1 mb-3">
+                        Lia Fitriani
+                    </h3>
+                    <div class="w-12 h-[1px] bg-champagneGold/50 mx-auto mb-3"></div>
+                    <p class="text-xs sm:text-sm text-mutedStone leading-relaxed">
+                        Putri dari:<br>
+                        <strong class="text-softCharcoal font-semibold">Bapak Rusli</strong> &amp; <strong class="text-softCharcoal font-semibold">Ibu Misnawati</strong>
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. JADWAL ACARA & LOKASI -->
+        <section class="py-16 sm:py-24 px-5 bg-softSand/65 border-y border-sandBorder">
+            <div class="max-w-4xl mx-auto">
+                <div class="text-center mb-12">
+                    <span class="text-xs uppercase tracking-[0.25em] text-champagneDeep font-semibold">Waktu &amp; Tempat</span>
+                    <h2 class="font-serif text-3xl sm:text-5xl font-semibold text-softCharcoal mt-1">
+                        Rangkaian Acara
+                    </h2>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 mb-8">
+                    <!-- Akad Nikah -->
+                    <div class="bg-pureIvory border border-sandBorder rounded-3xl p-7 text-center shadow-xs flex flex-col justify-between">
+                        <div>
+                            <div class="w-12 h-12 rounded-2xl bg-warmCream border border-champagneGold/30 flex items-center justify-center mx-auto mb-4 text-champagneDeep">
+                                <i data-lucide="heart-handshake" class="w-6 h-6"></i>
+                            </div>
+                            <h3 class="font-serif text-2xl sm:text-3xl font-semibold text-softCharcoal mb-2">Akad Nikah</h3>
+                            <div class="w-10 h-[1px] bg-champagneGold mx-auto mb-4"></div>
+                            <div class="space-y-2.5 text-xs sm:text-sm text-mutedStone mb-6">
+                                <p class="font-semibold text-softCharcoal flex items-center justify-center gap-2">
+                                    <i data-lucide="calendar" class="w-4 h-4 text-champagneDeep"></i>
+                                    <span>Jumat, 25 Desember 2026</span>
+                                </p>
+                                <p class="flex items-center justify-center gap-2">
+                                    <i data-lucide="clock" class="w-4 h-4 text-champagneDeep"></i>
+                                    <span>Pukul 20.00 WIB – Selesai</span>
+                                </p>
+                                <p class="pt-1 text-xs leading-relaxed">
+                                    Desa Lubuk Mayan, Kec. Rantau Pandan, Kab. Bungo
+                                </p>
+                            </div>
+                        </div>
+
+                        <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Akad+Nikah+Akbar+%26+Lia&dates=20261225T130000Z/20261225T160000Z&details=Akad+Nikah+Muhammad+Akbar+Fitradin+%26+Lia+Fitriani&location=Desa+Lubuk+Mayan,+Kec.+Rantau+Pandan,+Kab.+Bungo" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 w-full py-3 px-4 rounded-xl bg-warmCream hover:bg-softSand text-softCharcoal text-xs font-medium border border-sandBorder transition">
+                            <i data-lucide="calendar-plus" class="w-4 h-4 text-champagneDeep"></i>
+                            <span>Tambah ke Kalender</span>
+                        </a>
+                    </div>
+
+                    <!-- Resepsi -->
+                    <div class="bg-pureIvory border border-sandBorder rounded-3xl p-7 text-center shadow-xs flex flex-col justify-between">
+                        <div>
+                            <div class="w-12 h-12 rounded-2xl bg-warmCream border border-champagneGold/30 flex items-center justify-center mx-auto mb-4 text-champagneDeep">
+                                <i data-lucide="sparkles" class="w-6 h-6"></i>
+                            </div>
+                            <h3 class="font-serif text-2xl sm:text-3xl font-semibold text-softCharcoal mb-2">Resepsi Pernikahan</h3>
+                            <div class="w-10 h-[1px] bg-champagneGold mx-auto mb-4"></div>
+                            <div class="space-y-2.5 text-xs sm:text-sm text-mutedStone mb-6">
+                                <p class="font-semibold text-softCharcoal flex items-center justify-center gap-2">
+                                    <i data-lucide="calendar" class="w-4 h-4 text-champagneDeep"></i>
+                                    <span>Sabtu, 26 Desember 2026</span>
+                                </p>
+                                <p class="flex items-center justify-center gap-2">
+                                    <i data-lucide="clock" class="w-4 h-4 text-champagneDeep"></i>
+                                    <span>Pukul 10.00 WIB – Selesai</span>
+                                </p>
+                                <p class="pt-1 text-xs leading-relaxed">
+                                    Desa Lubuk Mayan, Kec. Rantau Pandan, Kab. Bungo
+                                </p>
+                            </div>
+                        </div>
+
+                        <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Resepsi+Pernikahan+Akbar+%26+Lia&dates=20261226T030000Z/20261226T100000Z&details=Resepsi+Pernikahan+Muhammad+Akbar+Fitradin+%26+Lia+Fitriani&location=Desa+Lubuk+Mayan,+Kec.+Rantau+Pandan,+Kab.+Bungo" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 w-full py-3 px-4 rounded-xl bg-warmCream hover:bg-softSand text-softCharcoal text-xs font-medium border border-sandBorder transition">
+                            <i data-lucide="calendar-plus" class="w-4 h-4 text-champagneDeep"></i>
+                            <span>Tambah ke Kalender</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Lokasi -->
+                <div class="bg-pureIvory border border-sandBorder rounded-3xl p-6 sm:p-8 text-center shadow-xs">
+                    <div class="w-11 h-11 rounded-full bg-champagneGold/15 text-champagneDeep flex items-center justify-center mx-auto mb-3">
+                        <i data-lucide="map-pin" class="w-5 h-5"></i>
+                    </div>
+                    <h3 class="font-serif text-2xl font-semibold text-softCharcoal mb-1.5">Lokasi Pernikahan</h3>
+                    <p class="text-xs sm:text-sm text-mutedStone max-w-md mx-auto mb-5">
+                        Desa Lubuk Mayan, Kecamatan Rantau Pandan, Kabupaten Bungo, Provinsi Jambi
+                    </p>
+                    <a href="https://www.google.com/maps/search/?api=1&query=Desa+Lubuk+Mayan,+Kecamatan+Rantau+Pandan,+Kabupaten+Bungo" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 bg-softCharcoal hover:bg-champagneDeep text-pureIvory text-xs sm:text-sm font-medium px-7 py-3.5 rounded-full shadow-md transition">
+                        <i data-lucide="navigation" class="w-4 h-4 text-champagneGold"></i>
+                        <span>Buka Google Maps</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. GALERI FOTO (KOSONG SECARA DEFAULT) -->
+        <section class="py-16 sm:py-24 px-5 max-w-4xl mx-auto">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+                <div>
+                    <span class="text-xs uppercase tracking-[0.25em] text-champagneDeep font-semibold">Momen Bahagia</span>
+                    <h2 class="font-serif text-3xl sm:text-5xl font-semibold text-softCharcoal mt-1">Galeri Foto</h2>
+                </div>
+
+                <label class="inline-flex items-center justify-center gap-2 bg-pureIvory hover:bg-softSand text-softCharcoal text-xs sm:text-sm font-medium px-4 py-2.5 rounded-full border border-champagneGold/40 cursor-pointer transition shadow-2xs self-start sm:self-auto">
+                    <i data-lucide="image-plus" class="w-4 h-4 text-champagneDeep"></i>
+                    <span>+ Tambah Foto</span>
+                    <input type="file" accept="image/*" multiple onchange="handleGalleryFilesUpload(event)" class="hidden">
+                </label>
+            </div>
+
+            <div id="gallery-render-area">
+                <!-- Dirender oleh JavaScript -->
+            </div>
+        </section>
+
+        <!-- 5. AMPLOP DIGITAL (BANK & E-WALLET) -->
+        <section class="py-16 sm:py-24 px-5 bg-softSand/65 border-t border-sandBorder">
+            <div class="max-w-3xl mx-auto">
+                <div class="text-center max-w-xl mx-auto mb-10">
+                    <span class="text-xs uppercase tracking-[0.25em] text-champagneDeep font-semibold">Tanda Kasih</span>
+                    <h2 class="font-serif text-3xl sm:text-5xl font-semibold text-softCharcoal mt-1 mb-3">Amplop Digital</h2>
+                    <p class="text-xs sm:text-sm text-mutedStone leading-relaxed">
+                        Kehadiran dan doa restu Anda merupakan kebahagiaan bagi kami. Apabila berkenan mengirimkan tanda kasih, silakan gunakan rekening atau E-Wallet berikut:
+                    </p>
+                </div>
+
+                <div id="gift-cards-area" class="grid grid-cols-1 sm:grid-cols-2 gap-5 mb-6">
+                    <!-- Dirender oleh JavaScript -->
+                </div>
+
+                <div class="text-center">
+                    <button type="button" onclick="openSettingsModal('gift')" class="inline-flex items-center gap-2 text-xs text-softCharcoal hover:text-champagneDeep bg-pureIvory hover:bg-warmCream px-4 py-2.5 rounded-full border border-sandBorder transition shadow-2xs cursor-pointer">
+                        <i data-lucide="wallet" class="w-3.5 h-3.5 text-champagneGold"></i>
+                        <span>Tambah / Kelola Bank &amp; E-Wallet</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. BUKU TAMU & UCAPAN DOA -->
+        <section class="py-16 sm:py-24 px-5 bg-warmCream border-t border-sandBorder">
+            <div class="max-w-2xl mx-auto">
+                <div class="text-center mb-10">
+                    <span class="text-xs uppercase tracking-[0.25em] text-champagneDeep font-semibold">Buku Tamu</span>
+                    <h2 class="font-serif text-3xl sm:text-5xl font-semibold text-softCharcoal mt-1">Ucapan &amp; Doa Restu</h2>
+                </div>
+
+                <form onsubmit="handleWishSubmit(event)" class="bg-pureIvory border border-sandBorder rounded-3xl p-6 sm:p-8 shadow-xs mb-8 space-y-4">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label for="wish-sender-input" class="block text-xs font-medium text-softCharcoal mb-1.5">Nama Tamu</label>
+                            <input type="text" id="wish-sender-input" required placeholder="Nama Anda" class="w-full px-4 py-3 rounded-xl bg-warmCream border border-sandBorder text-sm focus:outline-none focus:border-champagneGold">
+                        </div>
+                        <div>
+                            <label for="wish-status-select" class="block text-xs font-medium text-softCharcoal mb-1.5">Kehadiran</label>
+                            <select id="wish-status-select" class="w-full px-4 py-3 rounded-xl bg-warmCream border border-sandBorder text-sm focus:outline-none focus:border-champagneGold">
+                                <option value="Hadir">InsyaAllah Hadir</option>
+                                <option value="Masih Ragu">Masih Ragu</option>
+                                <option value="Tidak Hadir">Maaf, Berhalangan</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="wish-message-input" class="block text-xs font-medium text-softCharcoal mb-1.5">Ucapan &amp; Doa</label>
+                        <textarea id="wish-message-input" rows="3" required placeholder="Tuliskan doa terbaik untuk Akbar & Lia..." class="w-full px-4 py-3 rounded-xl bg-warmCream border border-sandBorder text-sm focus:outline-none focus:border-champagneGold"></textarea>
+                    </div>
+
+                    <button type="submit" class="w-full bg-softCharcoal hover:bg-champagneDeep text-pureIvory font-medium text-sm py-3.5 rounded-xl shadow transition flex items-center justify-center gap-2 cursor-pointer">
+                        <i data-lucide="send" class="w-4 h-4 text-champagneGold"></i>
+                        <span>Kirim &amp; Simpan Ucapan</span>
+                    </button>
+                </form>
+
+                <div id="wishes-list-area" class="space-y-3 max-h-96 overflow-y-auto pr-1">
+                    <!-- Dirender oleh JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. FOOTER -->
+        <footer class="py-14 px-5 text-center bg-softCharcoal text-pureIvory">
+            <div class="max-w-lg mx-auto">
+                <p class="text-xs sm:text-sm text-pureIvory/80 leading-relaxed mb-4">
+                    Merupakan kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.
+                </p>
+                <p class="font-serif italic text-lg text-champagneGold mb-3">
+                    Wassalamu’alaikum Warahmatullahi Wabarakatuh
+                </p>
+                <h2 class="font-serif text-4xl sm:text-5xl font-semibold text-pureIvory">
+                    Akbar &amp; Lia
+                </h2>
+                <p class="text-[11px] text-pureIvory/60 tracking-[0.2em] uppercase mt-5">
+                    25 – 26 Desember 2026 • Lubuk Mayan, Bungo
+                </p>
+            </div>
+        </footer>
+    </main>
+
+    <!-- ==================== MODAL LIGHTBOX FOTO ==================== -->
+    <div id="lightbox-overlay" class="fixed inset-0 z-[80] bg-softCharcoal/95 hidden items-center justify-center p-4" onclick="closePhotoLightbox()">
+        <button type="button" onclick="closePhotoLightbox()" class="absolute top-5 right-5 text-pureIvory/85 hover:text-pureIvory bg-white/10 p-2.5 rounded-full cursor-pointer">
+            <i data-lucide="x" class="w-6 h-6"></i>
+        </button>
+        <img id="lightbox-image" src="" alt="Foto Galeri" class="max-w-full max-h-[85vh] rounded-2xl shadow-2xl object-contain" onclick="event.stopPropagation()">
+    </div>
+
+    <!-- ==================== MODAL PENGATURAN ==================== -->
+    <div id="settings-modal" class="fixed inset-0 z-[70] bg-softCharcoal/65 backdrop-blur-2xs hidden items-center justify-center p-3 sm:p-5 overflow-y-auto" onclick="closeSettingsModal()">
+        <div class="bg-pureIvory border border-champagneGold/45 rounded-3xl w-full max-w-xl shadow-2xl overflow-hidden my-auto" onclick="event.stopPropagation()">
+            <!-- Header Modal -->
+            <div class="bg-softSand px-5 sm:px-6 py-4 border-b border-sandBorder flex items-center justify-between gap-2">
+                <div>
+                    <h3 class="font-serif text-xl sm:text-2xl font-semibold text-softCharcoal leading-tight">Pengaturan Undangan</h3>
+                    <p id="modal-save-indicator" class="text-[11px] text-emerald-700 font-medium flex items-center gap-1.5 mt-0.5">
+                        <span class="w-2 h-2 rounded-full bg-emerald-600"></span>
+                        <span>Tersimpan di Perangkat</span>
+                    </p>
+                </div>
+                <button type="button" onclick="closeSettingsModal()" class="p-1.5 rounded-full hover:bg-sandBorder/60 text-mutedStone hover:text-softCharcoal transition cursor-pointer">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <!-- 4 Tab Navigasi -->
+            <div class="grid grid-cols-4 border-b border-sandBorder bg-warmCream text-[11px] sm:text-xs font-medium">
+                <button type="button" id="tab-btn-guest" onclick="switchSettingsTab('guest')" class="py-3 px-1.5 text-center border-b-2 border-champagneGold text-softCharcoal bg-pureIvory truncate cursor-pointer">
+                    1. Tamu &amp; Link
+                </button>
+                <button type="button" id="tab-btn-photos" onclick="switchSettingsTab('photos')" class="py-3 px-1.5 text-center border-b-2 border-transparent text-mutedStone hover:text-softCharcoal truncate cursor-pointer">
+                    2. Foto
+                </button>
+                <button type="button" id="tab-btn-gift" onclick="switchSettingsTab('gift')" class="py-3 px-1.5 text-center border-b-2 border-transparent text-mutedStone hover:text-softCharcoal truncate cursor-pointer">
+                    3. Bank &amp; E-Wallet
+                </button>
+                <button type="button" id="tab-btn-music" onclick="switchSettingsTab('music')" class="py-3 px-1.5 text-center border-b-2 border-transparent text-mutedStone hover:text-softCharcoal truncate cursor-pointer">
+                    4. Musik &amp; Backup
+                </button>
+            </div>
+
+            <!-- Konten Tab -->
+            <div class="p-5 sm:p-6 max-h-[68vh] overflow-y-auto">
+
+                <!-- TAB 1: TAMU & LINK -->
+                <div id="tab-panel-guest" class="space-y-4">
+                    <div>
+                        <label for="input-guest-name" class="block text-xs font-semibold text-softCharcoal mb-1.5">Nama Tamu Undangan</label>
+                        <input type="text" id="input-guest-name" oninput="handleGuestNameInput(this.value)" placeholder="Contoh: Keluarga Besar Bapak Hendra" class="w-full px-4 py-3 rounded-xl bg-warmCream border border-sandBorder text-sm focus:outline-none focus:border-champagneGold">
+                        <p class="text-[11px] text-mutedStone mt-1">Perubahan nama langsung diperbarui pada sampul, undangan, dan link khusus tamu.</p>
+                    </div>
+
+                    <div class="bg-warmCream border border-sandBorder rounded-2xl p-4 space-y-3">
+                        <label for="generated-link-field" class="block text-xs font-semibold text-softCharcoal">Link Undangan Khusus Tamu</label>
+                        <div class="flex items-center gap-2">
+                            <input type="text" id="generated-link-field" readonly class="w-full px-3 py-2 rounded-lg bg-pureIvory border border-sandBorder text-xs text-mutedStone select-all">
+                            <button type="button" onclick="copySpecialGuestLink()" class="shrink-0 bg-softCharcoal hover:bg-champagneDeep text-pureIvory text-xs font-medium px-3.5 py-2 rounded-lg transition cursor-pointer">
+                                Salin
+                            </button>
+                        </div>
+                        <button type="button" onclick="sendInvitationViaWhatsApp()" class="w-full inline-flex items-center justify-center gap-2 bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-medium py-2.5 px-4 rounded-xl transition cursor-pointer">
+                            <i data-lucide="share-2" class="w-3.5 h-3.5"></i>
+                            <span>Bagikan ke WhatsApp</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- TAB 2: FOTO -->
+                <div id="tab-panel-photos" class="hidden space-y-4">
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        <label class="flex flex-col items-center justify-center gap-1.5 bg-warmCream hover:bg-softSand border border-sandBorder rounded-2xl p-3.5 text-center cursor-pointer transition">
+                            <i data-lucide="image" class="w-5 h-5 text-champagneDeep"></i>
+                            <span class="text-xs font-semibold text-softCharcoal">Foto Sampul</span>
+                            <span class="text-[10px] text-mutedStone">Pilih gambar</span>
+                            <input type="file" accept="image/*" onchange="handlePortraitUpload(event, 'cover')" class="hidden">
+                        </label>
+
+                        <label class="flex flex-col items-center justify-center gap-1.5 bg-warmCream hover:bg-softSand border border-sandBorder rounded-2xl p-3.5 text-center cursor-pointer transition">
+                            <i data-lucide="user" class="w-5 h-5 text-champagneDeep"></i>
+                            <span class="text-xs font-semibold text-softCharcoal">Foto Akbar</span>
+                            <span class="text-[10px] text-mutedStone">Mempelai Pria</span>
+                            <input type="file" accept="image/*" onchange="handlePortraitUpload(event, 'groom')" class="hidden">
+                        </label>
+
+                        <label class="flex flex-col items-center justify-center gap-1.5 bg-warmCream hover:bg-softSand border border-sandBorder rounded-2xl p-3.5 text-center cursor-pointer transition">
+                            <i data-lucide="user" class="w-5 h-5 text-champagneDeep"></i>
+                            <span class="text-xs font-semibold text-softCharcoal">Foto Lia</span>
+                            <span class="text-[10px] text-mutedStone">Mempelai Wanita</span>
+                            <input type="file" accept="image/*" onchange="handlePortraitUpload(event, 'bride')" class="hidden">
+                        </label>
+                    </div>
+
+                    <div class="bg-warmCream border border-sandBorder rounded-2xl p-4 space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-semibold text-softCharcoal">Galeri Momen Bahagia</span>
+                            <span id="modal-gallery-count" class="text-[11px] text-mutedStone">0 foto</span>
+                        </div>
+                        <label class="w-full inline-flex items-center justify-center gap-2 bg-softCharcoal hover:bg-champagneDeep text-pureIvory text-xs font-medium py-3 px-4 rounded-xl cursor-pointer transition">
+                            <i data-lucide="image-plus" class="w-4 h-4 text-champagneGold"></i>
+                            <span>Tambah Foto ke Galeri</span>
+                            <input type="file" accept="image/*" multiple onchange="handleGalleryFilesUpload(event)" class="hidden">
+                        </label>
+                    </div>
+                </div>
+
+                <!-- TAB 3: BANK & E-WALLET -->
+                <div id="tab-panel-gift" class="hidden space-y-4">
+                    <form onsubmit="handleAddGiftAccount(event)" class="bg-warmCream border border-sandBorder rounded-2xl p-4 space-y-3">
+                        <p class="text-xs font-semibold text-softCharcoal">Tambah Rekening Bank / E-Wallet</p>
+
+                        <div class="grid grid-cols-2 gap-2.5">
+                            <div>
+                                <label for="gift-category-select" class="block text-[11px] text-mutedStone mb-1">Kategori</label>
+                                <select id="gift-category-select" onchange="syncGiftProviderOptions()" class="w-full px-3 py-2 rounded-xl bg-pureIvory border border-sandBorder text-xs focus:outline-none focus:border-champagneGold">
+                                    <option value="Bank">Transfer Bank</option>
+                                    <option value="E-Wallet">E-Wallet</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="gift-provider-select" class="block text-[11px] text-mutedStone mb-1">Bank / E-Wallet</label>
+                                <select id="gift-provider-select" class="w-full px-3 py-2 rounded-xl bg-pureIvory border border-sandBorder text-xs focus:outline-none focus:border-champagneGold">
+                                    <option value="BCA">Bank BCA</option>
+                                    <option value="BRI">Bank BRI</option>
+                                    <option value="Mandiri">Bank Mandiri</option>
+                                    <option value="BNI">Bank BNI</option>
+                                    <option value="BSI">Bank BSI</option>
+                                    <option value="Bank Jambi">Bank Jambi</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                            <div>
+                                <label for="gift-number-input" class="block text-[11px] text-mutedStone mb-1">Nomor Rekening / No. HP</label>
+                                <input type="text" id="gift-number-input" required placeholder="Contoh: 081234567890" class="w-full px-3 py-2 rounded-xl bg-pureIvory border border-sandBorder text-xs focus:outline-none focus:border-champagneGold">
+                            </div>
+                            <div>
+                                <label for="gift-holder-input" class="block text-[11px] text-mutedStone mb-1">Atas Nama</label>
+                                <input type="text" id="gift-holder-input" required placeholder="Contoh: Muhammad Akbar Fitradin" class="w-full px-3 py-2 rounded-xl bg-pureIvory border border-sandBorder text-xs focus:outline-none focus:border-champagneGold">
+                            </div>
+                        </div>
+
+                        <button type="submit" class="w-full bg-softCharcoal hover:bg-champagneDeep text-pureIvory text-xs font-medium py-2.5 rounded-xl transition cursor-pointer">
+                            + Tambah Rekening / E-Wallet
+                        </button>
+                    </form>
+
+                    <div>
+                        <p class="text-xs font-semibold text-softCharcoal mb-2">Daftar Tersimpan</p>
+                        <div id="modal-gift-list" class="space-y-2 max-h-44 overflow-y-auto pr-1">
+                            <!-- Dirender oleh JavaScript -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB 4: MUSIK & BACKUP -->
+                <div id="tab-panel-music" class="hidden space-y-4">
+                    <div class="bg-warmCream border border-sandBorder rounded-2xl p-4 space-y-3">
+                        <div class="flex items-center justify-between gap-2">
+                            <div>
+                                <p class="text-xs font-semibold text-softCharcoal">Andra and The Backbone – Sempurna</p>
+                                <p class="text-[11px] text-mutedStone">Melodi lembut Web Audio API (tanpa keresek) atau MP3 kustom.</p>
+                            </div>
+                            <button type="button" onclick="toggleMusicPlayback()" class="shrink-0 bg-softCharcoal hover:bg-champagneDeep text-pureIvory text-xs px-3.5 py-2 rounded-xl font-medium transition cursor-pointer">
+                                Play / Pause
+                            </button>
+                        </div>
+
+                        <div>
+                            <label for="upload-mp3-input" class="block text-[11px] font-medium text-softCharcoal mb-1">Unggah File MP3 / Audio Lokal</label>
+                            <input type="file" id="upload-mp3-input" accept="audio/*" onchange="handleAudioFileUpload(event)" class="w-full text-xs text-mutedStone file:mr-3 file:py-2 file:px-3.5 file:rounded-full file:border-0 file:text-xs file:font-medium file:bg-softCharcoal file:text-pureIvory hover:file:bg-champagneDeep cursor-pointer">
+                        </div>
+
+                        <div>
+                            <label for="audio-url-input" class="block text-[11px] font-medium text-softCharcoal mb-1">Atau Link URL Audio (.mp3)</label>
+                            <div class="flex gap-2">
+                                <input type="url" id="audio-url-input" placeholder="https://contoh.com/sempurna.mp3" class="w-full px-3 py-2 rounded-xl bg-pureIvory border border-sandBorder text-xs focus:outline-none focus:border-champagneGold">
+                                <button type="button" onclick="applyCustomAudioUrl()" class="shrink-0 bg-softCharcoal hover:bg-champagneDeep text-pureIvory text-xs px-3.5 py-2 rounded-xl font-medium transition cursor-pointer">
+                                    Pakai
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Cadangan Ekspor / Impor JSON -->
+                    <div class="bg-warmCream border border-sandBorder rounded-2xl p-4 space-y-2.5">
+                        <p class="text-xs font-semibold text-softCharcoal">Cadangan Data (Backup &amp; Restore JSON)</p>
+                        <p class="text-[11px] text-mutedStone leading-relaxed">
+                            Gunakan Ekspor untuk menyimpan salinan data (.json), atau Impor untuk memulihkan data kapan saja di browser/perangkat mana pun.
+                        </p>
+                        <div class="grid grid-cols-2 gap-2.5 pt-1">
+                            <button type="button" onclick="exportBackupJson()" class="inline-flex items-center justify-center gap-1.5 bg-pureIvory hover:bg-softSand text-softCharcoal border border-sandBorder text-xs font-medium py-2.5 px-3 rounded-xl transition cursor-pointer">
+                                <i data-lucide="download" class="w-3.5 h-3.5 text-champagneDeep"></i>
+                                <span>Ekspor Backup (.json)</span>
+                            </button>
+
+                            <label class="inline-flex items-center justify-center gap-1.5 bg-pureIvory hover:bg-softSand text-softCharcoal border border-sandBorder text-xs font-medium py-2.5 px-3 rounded-xl transition cursor-pointer">
+                                <i data-lucide="upload" class="w-3.5 h-3.5 text-champagneDeep"></i>
+                                <span>Impor Backup (.json)</span>
+                                <input type="file" accept=".json,application/json" onchange="importBackupJson(event)" class="hidden">
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Footer Modal -->
+            <div class="bg-softSand px-5 sm:px-6 py-3.5 border-t border-sandBorder flex items-center justify-between gap-2">
+                <button type="button" onclick="resetToDefaultState()" class="text-[11px] text-red-700 hover:text-red-800 hover:underline px-2 py-1.5 transition cursor-pointer">
+                    Reset Awal
+                </button>
+
+                <button type="button" onclick="saveAndCloseModal()" class="inline-flex items-center gap-1.5 bg-softCharcoal hover:bg-champagneDeep text-pureIvory text-xs font-semibold px-5 py-2.5 rounded-full shadow-md transition cursor-pointer">
+                    <i data-lucide="save" class="w-3.5 h-3.5 text-champagneGold"></i>
+                    <span>Simpan Perubahan</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== JAVASCRIPT UTAMA ==================== -->
+    <script>
+        const STORAGE_KEY = 'akbar_lia_wedding_v3_data';
+        const WINDOW_NAME_PREFIX = 'AKBAR_LIA_V3::';
+
+        const DEFAULT_STATE = {
+            guestName: 'Tamu Undangan',
+            photos: {
+                cover: '',
+                groom: '',
+                bride: '',
+                gallery: []
+            },
+            gifts: [
+                {
+                    id: 'gift-bri-default',
+                    category: 'Bank',
+                    provider: 'BRI',
+                    number: '0000-0000-0000-000',
+                    holder: 'Muhammad Akbar Fitradin'
+                },
+                {
+                    id: 'gift-dana-default',
+                    category: 'E-Wallet',
+                    provider: 'DANA',
+                    number: '0800-0000-0000',
+                    holder: 'Lia Fitriani'
+                }
+            ],
+            music: {
+                title: 'Andra and The Backbone – Sempurna',
+                customUrl: ''
+            },
+            wishes: [
+                {
+                    id: 'wish-initial-1',
+                    name: 'Keluarga Besar Rantau Pandan',
+                    attendance: 'Hadir',
+                    message: 'Semoga Allah SWT melimpahkan keberkahan, sakinah, mawaddah, warahmah untuk Akbar & Lia.',
+                    time: 'Baru saja'
+                }
+            ]
+        };
+
+        let memoryFallbackState = null;
+        let state = cloneDeep(DEFAULT_STATE);
+        let toastTimeout = null;
+
+        // ==================== UTILITAS AMAN ====================
+        function cloneDeep(obj) {
+            try {
+                return JSON.parse(JSON.stringify(obj));
+            } catch (_) {
+                return obj;
+            }
+        }
+
+        function renderIconsSafe() {
+            try {
+                if (window.lucide && typeof window.lucide.createIcons === 'function') {
+                    window.lucide.createIcons();
+                }
+            } catch (_) {
+                // Abaikan jika ikon belum siap
+            }
+        }
+
+        function escapeHtml(text) {
+            return String(text || '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function showToast(message) {
+            const banner = document.getElementById('toast-banner');
+            const textEl = document.getElementById('toast-text');
+            if (!banner || !textEl) return;
+
+            textEl.textContent = message;
+            banner.classList.remove('opacity-0', '-translate-y-3');
+            banner.classList.add('opacity-100', 'translate-y-0');
+
+            if (toastTimeout) clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                banner.classList.remove('opacity-100', 'translate-y-0');
+                banner.classList.add('opacity-0', '-translate-y-3');
+            }, 3000);
+        }
+
+        function updateSaveStatusIndicators(labelText, isWarning = false) {
+            const dotColor = isWarning ? 'bg-amber-500' : 'bg-emerald-600';
+            const textColor = isWarning ? 'text-amber-700' : 'text-emerald-700';
+
+            const coverBadge = document.getElementById('save-status-badge-cover');
+            if (coverBadge) {
+                coverBadge.innerHTML = `<span class="w-2 h-2 rounded-full ${dotColor}"></span><span>${escapeHtml(labelText)}</span>`;
+            }
+
+            const mainBadge = document.getElementById('save-status-badge-main');
+            if (mainBadge) {
+                mainBadge.innerHTML = `<span class="w-2 h-2 rounded-full ${dotColor}"></span><span>${escapeHtml(labelText)}</span>`;
+            }
+
+            const modalIndicator = document.getElementById('modal-save-indicator');
+            if (modalIndicator) {
+                modalIndicator.className = `text-[11px] font-medium flex items-center gap-1.5 mt-0.5 ${textColor}`;
+                modalIndicator.innerHTML = `<span class="w-2 h-2 rounded-full ${dotColor}"></span><span>${escapeHtml(labelText)}</span>`;
+            }
+        }
+
+        // ==================== KOMPRESI GAMBAR DENGAN CANVAS ====================
+        function compressImageToDataUrl(file, maxDimension = 800, quality = 0.72) {
+            return new Promise((resolve, reject) => {
+                if (!file) {
+                    reject(new Error('File tidak ditemukan'));
+                    return;
+                }
+                const reader = new FileReader();
+                reader.onerror = () => reject(new Error('Gagal membaca file gambar'));
+                reader.onload = () => {
+                    const img = new Image();
+                    img.onerror = () => resolve(reader.result);
+                    img.onload = () => {
+                        let width = img.naturalWidth || img.width || maxDimension;
+                        let height = img.naturalHeight || img.height || maxDimension;
+
+                        if (width > maxDimension || height > maxDimension) {
+                            if (width >= height) {
+                                height = Math.max(1, Math.round((height * maxDimension) / width));
+                                width = maxDimension;
+                            } else {
+                                width = Math.max(1, Math.round((width * maxDimension) / height));
+                                height = maxDimension;
+                            }
+                        }
+
+                        const canvas = document.createElement('canvas');
+                        canvas.width = width;
+                        canvas.height = height;
+                        const ctx = canvas.getContext('2d');
+                        ctx.drawImage(img, 0, 0, width, height);
+
+                        try {
+                            const compressed = canvas.toDataURL('image/jpeg', quality);
+                            resolve(compressed);
+                        } catch (_) {
+                            resolve(reader.result);
+                        }
+                    };
+                    img.src = reader.result;
+                };
+                reader.readAsDataURL(file);
+            });
+        }
+
+        async function downscaleStatePhotos(sourceState, maxDim, quality) {
+            const copy = cloneDeep(sourceState);
+            const keys = ['cover', 'groom', 'bride'];
+
+            for (const k of keys) {
+                if (copy.photos && typeof copy.photos[k] === 'string' && copy.photos[k].startsWith('data:image')) {
+                    copy.photos[k] = await shrinkExistingDataUrl(copy.photos[k], maxDim, quality);
+                }
+            }
+
+            if (copy.photos && Array.isArray(copy.photos.gallery)) {
+                for (let i = 0; i < copy.photos.gallery.length; i++) {
+                    const item = copy.photos.gallery[i];
+                    if (item && typeof item.src === 'string' && item.src.startsWith('data:image')) {
+                        item.src = await shrinkExistingDataUrl(item.src, maxDim, quality);
+                    }
+                }
+            }
+            return copy;
+        }
+
+        function shrinkExistingDataUrl(dataUrl, maxDim = 600, quality = 0.6) {
+            return new Promise((resolve) => {
+                try {
+                    const img = new Image();
+                    img.onload = () => {
+                        let w = img.width || maxDim;
+                        let h = img.height || maxDim;
+                        if (w > maxDim || h > maxDim) {
+                            if (w >= h) {
+                                h = Math.max(1, Math.round((h * maxDim) / w));
+                                w = maxDim;
+                            } else {
+                                w = Math.max(1, Math.round((w * maxDim) / h));
+                                h = maxDim;
+                            }
+                        }
+                        const c = document.createElement('canvas');
+                        c.width = w;
+                        c.height = h;
+                        c.getContext('2d').drawImage(img, 0, 0, w, h);
+                        resolve(c.toDataURL('image/jpeg', quality));
+                    };
+                    img.onerror = () => resolve(dataUrl);
+                    img.src = dataUrl;
+                } catch (_) {
+                    resolve(dataUrl);
+                }
+            });
+        }
+
+        // ==================== PENYIMPANAN MULTI-LAPISAN (saveState & loadState) ====================
+        function writeWindowName(jsonStr) {
+            try {
+                if (typeof window.name === 'string') {
+                    window.name = WINDOW_NAME_PREFIX + jsonStr;
+                    return true;
+                }
+            } catch (_) {
+                // Abaikan jika window.name dibatasi
+            }
+            return false;
+        }
+
+        function readWindowName() {
+            try {
+                if (typeof window.name === 'string' && window.name.startsWith(WINDOW_NAME_PREFIX)) {
+                    const raw = window.name.slice(WINDOW_NAME_PREFIX.length);
+                    return JSON.parse(raw);
+                }
+            } catch (_) {
+                // Abaikan jika bukan format state kami
+            }
+            return null;
+        }
+
+        function writeSessionStorage(jsonStr) {
+            try {
+                if (window.sessionStorage) {
+                    window.sessionStorage.setItem(STORAGE_KEY, jsonStr);
+                    return true;
+                }
+            } catch (_) {
+                // Abaikan jika dibatasi
+            }
+            return false;
+        }
+
+        function readSessionStorage() {
+            try {
+                if (window.sessionStorage) {
+                    const raw = window.sessionStorage.getItem(STORAGE_KEY);
+                    if (raw) return JSON.parse(raw);
+                }
+            } catch (_) {
+                // Abaikan
+            }
+            return null;
+        }
+
+        function writeLocalStorage(jsonStr) {
+            try {
+                if (window.localStorage) {
+                    window.localStorage.setItem(STORAGE_KEY, jsonStr);
+                    return true;
+                }
+            } catch (_) {
+                // Kuota penuh atau diblokir
+            }
+            return false;
+        }
+
+        function readLocalStorage() {
+            try {
+                if (window.localStorage) {
+                    const raw = window.localStorage.getItem(STORAGE_KEY);
+                    if (raw) return JSON.parse(raw);
+                }
+            } catch (_) {
+                // Abaikan
+            }
+            return null;
+        }
+
+        function mergeWithDefaultState(incoming) {
+            const base = cloneDeep(DEFAULT_STATE);
+            if (!incoming || typeof incoming !== 'object') {
+                return base;
+            }
+
+            if (typeof incoming.guestName === 'string' && incoming.guestName.trim() !== '') {
+                base.guestName = incoming.guestName.trim();
+            }
+
+            if (incoming.photos && typeof incoming.photos === 'object') {
+                base.photos.cover = typeof incoming.photos.cover === 'string' ? incoming.photos.cover : '';
+                base.photos.groom = typeof incoming.photos.groom === 'string' ? incoming.photos.groom : '';
+                base.photos.bride = typeof incoming.photos.bride === 'string' ? incoming.photos.bride : '';
+                base.photos.gallery = Array.isArray(incoming.photos.gallery) ? incoming.photos.gallery : [];
+            }
+
+            if (Array.isArray(incoming.gifts)) {
+                base.gifts = incoming.gifts;
+            }
+
+            if (incoming.music && typeof incoming.music === 'object') {
+                base.music.title = typeof incoming.music.title === 'string' && incoming.music.title.trim()
+                    ? incoming.music.title.trim()
+                    : DEFAULT_STATE.music.title;
+                base.music.customUrl = typeof incoming.music.customUrl === 'string' ? incoming.music.customUrl : '';
+            }
+
+            if (Array.isArray(incoming.wishes)) {
+                base.wishes = incoming.wishes;
+            }
+
+            return base;
+        }
+
+        async function saveState(options = {}) {
+            const { notify = false, syncUrl = false } = options;
+            let payloadToSave = cloneDeep(state);
+            memoryFallbackState = cloneDeep(payloadToSave);
+
+            let serialized = JSON.stringify(payloadToSave);
+            let localOk = writeLocalStorage(serialized);
+
+            // Jika kuota localStorage penuh karena foto, kompres otomatis secara bertahap
+            if (!localOk) {
+                payloadToSave = await downscaleStatePhotos(payloadToSave, 540, 0.58);
+                serialized = JSON.stringify(payloadToSave);
+                localOk = writeLocalStorage(serialized);
+            }
+
+            if (!localOk) {
+                payloadToSave = await downscaleStatePhotos(payloadToSave, 400, 0.45);
+                serialized = JSON.stringify(payloadToSave);
+                localOk = writeLocalStorage(serialized);
+            }
+
+            // Selalu tulis ke window.name dan sessionStorage sebagai lapisan cadangan kuat
+            const winOk = writeWindowName(serialized);
+            const sessOk = writeSessionStorage(serialized);
+
+            if (syncUrl) {
+                try {
+                    const urlObj = new URL(window.location.href);
+                    if (payloadToSave.guestName && payloadToSave.guestName !== DEFAULT_STATE.guestName) {
+                        urlObj.searchParams.set('to', payloadToSave.guestName);
+                    } else {
+                        urlObj.searchParams.delete('to');
+                    }
+                    window.history.replaceState({}, '', urlObj.toString());
+                } catch (_) {
+                    // Abaikan jika protokol file:// membatasi replaceState
+                }
+            }
+
+            if (localOk) {
+                updateSaveStatusIndicators('Tersimpan di Perangkat', false);
+                if (notify) showToast('Perubahan berhasil disimpan!');
+            } else if (winOk || sessOk) {
+                updateSaveStatusIndicators('Tersimpan (Cadangan Sesi)', true);
+                if (notify) showToast('Perubahan berhasil disimpan!');
+            } else {
+                updateSaveStatusIndicators('Tersimpan di Memori Aktif', true);
+                if (notify) showToast('Perubahan berhasil disimpan!');
+            }
+        }
+
+        function loadState() {
+            const fromLocal = readLocalStorage();
+            const fromWindowName = readWindowName();
+            const fromSession = readSessionStorage();
+
+            const chosen = fromLocal || fromWindowName || fromSession || memoryFallbackState || null;
+            state = mergeWithDefaultState(chosen);
+            memoryFallbackState = cloneDeep(state);
+
+            // Cek parameter URL ?to=Nama+Tamu hanya jika belum ada nama tamu tersimpan atau URL eksplisit menyertakannya
+            try {
+                const params = new URLSearchParams(window.location.search);
+                const urlGuest = params.get('to');
+                if (urlGuest && urlGuest.trim() !== '') {
+                    state.guestName = decodeURIComponent(urlGuest.trim());
+                }
+            } catch (_) {
+                // Abaikan jika URL tidak memiliki searchParams
+            }
+
+            if (fromLocal) {
+                updateSaveStatusIndicators('Tersimpan di Perangkat', false);
+            } else if (fromWindowName || fromSession) {
+                updateSaveStatusIndicators('Tersimpan (Cadangan Sesi)', true);
+            } else {
+                updateSaveStatusIndicators('Siap Digunakan', false);
+            }
+        }
+
+        // ==================== RENDER UI ====================
+        function applyGuestNameToUI() {
+            const displayGuest = state.guestName || DEFAULT_STATE.guestName;
+
+            const coverGuestEl = document.getElementById('cover-guest-name');
+            if (coverGuestEl) coverGuestEl.textContent = displayGuest;
+
+            const mainGuestEl = document.getElementById('main-guest-name');
+            if (mainGuestEl) mainGuestEl.textContent = displayGuest;
+
+            const inputGuestEl = document.getElementById('input-guest-name');
+            if (inputGuestEl && document.activeElement !== inputGuestEl) {
+                inputGuestEl.value = displayGuest === DEFAULT_STATE.guestName ? '' : displayGuest;
+            }
+
+            const linkField = document.getElementById('generated-link-field');
+            if (linkField) {
+                linkField.value = buildGuestInviteLink(displayGuest);
+            }
+        }
+
+        function buildGuestInviteLink(guestName) {
+            try {
+                const url = new URL(window.location.href);
+                url.searchParams.set('to', guestName || DEFAULT_STATE.guestName);
+                return url.toString();
+            } catch (_) {
+                const encoded = encodeURIComponent(guestName || DEFAULT_STATE.guestName);
+                return `undangan-akbar-lia.html?to=${encoded}`;
+            }
+        }
+
+        function applyPhotosToUI() {
+            const mapConfig = [
+                {
+                    src: state.photos.cover,
+                    imgId: 'cover-photo-preview',
+                    placeholderId: 'cover-monogram-box'
+                },
+                {
+                    src: state.photos.groom,
+                    imgId: 'groom-photo-preview',
+                    placeholderId: 'groom-photo-placeholder'
+                },
+                {
+                    src: state.photos.bride,
+                    imgId: 'bride-photo-preview',
+                    placeholderId: 'bride-photo-placeholder'
+                }
+            ];
+
+            mapConfig.forEach((item) => {
+                const imgEl = document.getElementById(item.imgId);
+                const phEl = document.getElementById(item.placeholderId);
+                if (imgEl && phEl) {
+                    if (item.src) {
+                        imgEl.src = item.src;
+                        imgEl.classList.remove('hidden');
+                        phEl.classList.add('hidden');
+                    } else {
+                        imgEl.src = '';
+                        imgEl.classList.add('hidden');
+                        phEl.classList.remove('hidden');
+                    }
+                }
+            });
+
+            renderGalleryArea();
+        }
+
+        function renderGalleryArea() {
+            const area = document.getElementById('gallery-render-area');
+            const countBadge = document.getElementById('modal-gallery-count');
+            const galleryList = Array.isArray(state.photos.gallery) ? state.photos.gallery : [];
+
+            if (countBadge) {
+                countBadge.textContent = `${galleryList.length} foto`;
+            }
+
+            if (!area) return;
+
+            if (galleryList.length === 0) {
+                area.innerHTML = `
+                    <div class="bg-pureIvory border border-dashed border-champagneGold/45 rounded-3xl p-10 text-center">
+                        <div class="w-12 h-12 rounded-2xl bg-warmCream border border-sandBorder flex items-center justify-center mx-auto mb-3 text-champagneDeep">
+                            <i data-lucide="images" class="w-6 h-6"></i>
+                        </div>
+                        <p class="font-serif text-2xl font-semibold text-softCharcoal mb-1">Belum Ada Foto Galeri</p>
+                        <p class="text-xs sm:text-sm text-mutedStone max-w-md mx-auto">
+                            Galeri momen bahagia saat ini kosong. Klik tombol <strong>+ Tambah Foto</strong> di atas untuk mengunggah foto pilihan Anda.
+                        </p>
+                    </div>
+                `;
+                renderIconsSafe();
+                return;
+            }
+
+            const cardsHtml = galleryList.map((photo, index) => `
+                <div class="relative group rounded-2xl overflow-hidden border border-sandBorder bg-pureIvory shadow-2xs aspect-[4/3]">
+                    <img src="${photo.src}" alt="Foto Galeri ${index + 1}" onclick="openPhotoLightbox(${index})" class="w-full h-full object-cover cursor-pointer transition duration-500 group-hover:scale-105">
+                    <button type="button" onclick="deleteGalleryPhoto(${index})" class="absolute top-2.5 right-2.5 bg-softCharcoal/80 hover:bg-red-700 text-pureIvory p-1.5 rounded-full transition cursor-pointer" title="Hapus Foto">
+                        <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                    </button>
+                </div>
+            `).join('');
+
+            area.innerHTML = `<div class="grid grid-cols-2 sm:grid-cols-3 gap-4">${cardsHtml}</div>`;
+            renderIconsSafe();
+        }
+
+        function renderGiftCardsArea() {
+            const area = document.getElementById('gift-cards-area');
+            const modalList = document.getElementById('modal-gift-list');
+            const gifts = Array.isArray(state.gifts) ? state.gifts : [];
+
+            if (area) {
+                if (gifts.length === 0) {
+                    area.innerHTML = `
+                        <div class="sm:col-span-2 bg-pureIvory border border-sandBorder rounded-2xl p-6 text-center text-xs text-mutedStone">
+                            Belum ada rekening Bank atau E-Wallet yang ditambahkan.
+                        </div>
+                    `;
+                } else {
+                    area.innerHTML = gifts.map((g, idx) => `
+                        <div class="bg-pureIvory border border-sandBorder rounded-2xl p-5 shadow-2xs flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center justify-between gap-2 mb-2">
+                                    <span class="text-[11px] uppercase tracking-wider font-semibold text-champagneDeep bg-warmCream px-2.5 py-1 rounded-full border border-sandBorder">
+                                        ${escapeHtml(g.category)} • ${escapeHtml(g.provider)}
+                                    </span>
+                                </div>
+                                <p class="font-mono text-base sm:text-lg font-semibold text-softCharcoal tracking-wide my-2 select-all">
+                                    ${escapeHtml(g.number)}
+                                </p>
+                                <p class="text-xs text-mutedStone">a.n. <strong class="text-softCharcoal font-medium">${escapeHtml(g.holder)}</strong></p>
+                            </div>
+                            <button type="button" onclick="copyGiftNumber(${idx})" class="mt-4 w-full inline-flex items-center justify-center gap-1.5 bg-warmCream hover:bg-softSand text-softCharcoal text-xs font-medium py-2.5 px-3 rounded-xl border border-sandBorder transition cursor-pointer">
+                                <i data-lucide="copy" class="w-3.5 h-3.5 text-champagneDeep"></i>
+                                <span>Salin Nomor</span>
+                            </button>
+                        </div>
+                    `).join('');
+                }
+            }
+
+            if (modalList) {
+                if (gifts.length === 0) {
+                    modalList.innerHTML = `<p class="text-xs text-mutedStone py-2">Belum ada data rekening atau E-Wallet.</p>`;
+                } else {
+                    modalList.innerHTML = gifts.map((g, idx) => `
+                        <div class="flex items-center justify-between gap-2 bg-warmCream border border-sandBorder rounded-xl px-3.5 py-2.5 text-xs">
+                            <div class="min-w-0">
+                                <p class="font-semibold text-softCharcoal truncate">${escapeHtml(g.provider)} (${escapeHtml(g.category)})</p>
+                                <p class="text-mutedStone truncate">${escapeHtml(g.number)} • a.n. ${escapeHtml(g.holder)}</p>
+                            </div>
+                            <button type="button" onclick="removeGiftAccount(${idx})" class="shrink-0 text-red-700 hover:bg-red-50 p-1.5 rounded-lg transition cursor-pointer" title="Hapus">
+                                <i data-lucide="trash-2" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    `).join('');
+                }
+            }
+
+            renderIconsSafe();
+        }
+
+        function renderWishesArea() {
+            const area = document.getElementById('wishes-list-area');
+            if (!area) return;
+
+            const wishes = Array.isArray(state.wishes) ? state.wishes : [];
+            if (wishes.length === 0) {
+                area.innerHTML = `
+                    <div class="bg-pureIvory border border-sandBorder rounded-2xl p-6 text-center text-xs text-mutedStone">
+                        Belum ada ucapan. Jadilah yang pertama mengirimkan doa restu.
+                    </div>
+                `;
+                return;
+            }
+
+            area.innerHTML = wishes.map((w) => `
+                <div class="bg-pureIvory border border-sandBorder rounded-2xl p-4 shadow-2xs">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                        <span class="font-semibold text-xs sm:text-sm text-softCharcoal">${escapeHtml(w.name)}</span>
+                        <span class="text-[10px] font-medium px-2.5 py-0.5 rounded-full bg-warmCream border border-sandBorder text-champagneDeep">
+                            ${escapeHtml(w.attendance || 'Hadir')}
+                        </span>
+                    </div>
+                    <p class="text-xs sm:text-sm text-mutedStone leading-relaxed">${escapeHtml(w.message)}</p>
+                    <p class="text-[10px] text-mutedStone/70 mt-1.5">${escapeHtml(w.time || '')}</p>
+                </div>
+            `).join('');
+        }
+
+        function applyMusicLabelToUI() {
+            const title = state.music.customUrl
+                ? (state.music.title || 'Musik Kustom')
+                : 'Andra and The Backbone – Sempurna';
+
+            const coverLabel = document.getElementById('cover-music-label');
+            if (coverLabel) coverLabel.textContent = `Musik Latar: ${title}`;
+
+            const floatingTitle = document.getElementById('floating-music-title');
+            if (floatingTitle) floatingTitle.textContent = title;
+
+            const urlInput = document.getElementById('audio-url-input');
+            if (urlInput && state.music.customUrl && !state.music.customUrl.startsWith('data:')) {
+                urlInput.value = state.music.customUrl;
+            }
+        }
+
+        function refreshAllUI() {
+            applyGuestNameToUI();
+            applyPhotosToUI();
+            renderGiftCardsArea();
+            renderWishesArea();
+            applyMusicLabelToUI();
+            renderIconsSafe();
+        }
+
+        // ==================== BUKA UNDANGAN & HITUNG MUNDUR ====================
+        function openInvitation() {
+            const cover = document.getElementById('cover-screen');
+            const main = document.getElementById('invitation-content');
+            const floating = document.getElementById('floating-bar');
+
+            if (cover) {
+                cover.classList.add('opacity-0', 'pointer-events-none');
+            }
+            if (main) {
+                main.classList.remove('hidden');
+            }
+            if (floating) {
+                floating.classList.remove('hidden');
+            }
+
+            startMusicPlayback();
+            renderIconsSafe();
+        }
+
+        function startCountdownTimer() {
+            const akadDate = new Date('2026-12-25T20:00:00+07:00').getTime();
+
+            function tick() {
+                const now = Date.now();
+                const diff = Math.max(0, akadDate - now);
+
+                const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+                const minutes = Math.floor((diff / (1000 * 60)) % 60);
+                const seconds = Math.floor((diff / 1000) % 60);
+
+                const dEl = document.getElementById('cd-days');
+                const hEl = document.getElementById('cd-hours');
+                const mEl = document.getElementById('cd-minutes');
+                const sEl = document.getElementById('cd-seconds');
+
+                if (dEl) dEl.textContent = String(days).padStart(2, '0');
+                if (hEl) hEl.textContent = String(hours).padStart(2, '0');
+                if (mEl) mEl.textContent = String(minutes).padStart(2, '0');
+                if (sEl) sEl.textContent = String(seconds).padStart(2, '0');
+            }
+
+            tick();
+            setInterval(tick, 1000);
+        }
+
+        // ==================== PEMUTAR MUSIK HALUS WEB AUDIO API + MP3 ====================
+        const SmoothMusicEngine = {
+            audioCtx: null,
+            masterGain: null,
+            lowpassFilter: null,
+            timerId: null,
+            stepIndex: 0,
+            isPlayingSynth: false,
+            // Frasa melodi lembut nuansa "Sempurna" (nada murni sine + lowpass + ramp halus)
+            notesHz: [
+                261.63, 293.66, 329.63, 392.00, // C4, D4, E4, G4
+                440.00, 392.00, 329.63, 293.66, // A4, G4, E4, D4
+                246.94, 293.66, 329.63, 392.00, // B3, D4, E4, G4
+                329.63, 293.66, 261.63, 246.94, // E4, D4, C4, B3
+                220.00, 261.63, 329.63, 392.00, // A3, C4, E4, G4
+                349.23, 329.63, 293.66, 261.63, // F4, E4, D4, C4
+                293.66, 329.63, 392.00, 329.63, // D4, E4, G4, E4
+                261.63, 293.66, 261.63, 261.63  // C4, D4, C4, C4
+            ],
+
+            ensureGraph() {
+                const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                if (!AudioContextClass) return false;
+
+                if (!this.audioCtx) {
+                    this.audioCtx = new AudioContextClass();
+                    this.lowpassFilter = this.audioCtx.createBiquadFilter();
+                    this.lowpassFilter.type = 'lowpass';
+                    this.lowpassFilter.frequency.value = 680;
+                    this.lowpassFilter.Q.value = 0.5;
+
+                    this.masterGain = this.audioCtx.createGain();
+                    this.masterGain.gain.value = 0.14;
+
+                    this.lowpassFilter.connect(this.masterGain);
+                    this.masterGain.connect(this.audioCtx.destination);
+                }
+
+                if (this.audioCtx.state === 'suspended') {
+                    this.audioCtx.resume().catch(() => {});
+                }
+                return true;
+            },
+
+            playSoftNote(freq, durationSec = 1.15) {
+                if (!this.ensureGraph() || !this.audioCtx) return;
+
+                const now = this.audioCtx.currentTime;
+                const osc = this.audioCtx.createOscillator();
+                const env = this.audioCtx.createGain();
+
+                // Gelombang sine murni tanpa harmonic kasar agar bebas keresek
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(freq, now);
+
+                env.gain.setValueAtTime(0.0001, now);
+                env.gain.linearRampToValueAtTime(0.22, now + 0.18);
+                env.gain.exponentialRampToValueAtTime(0.0008, now + durationSec);
+
+                osc.connect(env);
+                env.connect(this.lowpassFilter);
+
+                osc.start(now);
+                osc.stop(now + durationSec + 0.05);
+            },
+
+            startSynth() {
+                this.stopSynth();
+                if (!this.ensureGraph()) return;
+
+                this.isPlayingSynth = true;
+                this.playSoftNote(this.notesHz[this.stepIndex % this.notesHz.length], 1.15);
+                this.stepIndex++;
+
+                this.timerId = setInterval(() => {
+                    if (!this.isPlayingSynth) return;
+                    const freq = this.notesHz[this.stepIndex % this.notesHz.length];
+                    this.playSoftNote(freq, 1.15);
+                    this.stepIndex++;
+                }, 920);
+            },
+
+            stopSynth() {
+                this.isPlayingSynth = false;
+                if (this.timerId) {
+                    clearInterval(this.timerId);
+                    this.timerId = null;
+                }
+            }
+        };
+
+        let isMusicPlaying = false;
+
+        function setMusicUiState(playing) {
+            isMusicPlaying = playing;
+            const stateEl = document.getElementById('floating-music-state');
+            const discIcon = document.getElementById('music-disc-icon');
+
+            if (stateEl) {
+                stateEl.textContent = playing ? 'Sedang Diputar' : 'Dijeda';
+            }
+            if (discIcon) {
+                if (playing) {
+                    discIcon.classList.add('animate-spin-slow');
+                } else {
+                    discIcon.classList.remove('animate-spin-slow');
+                }
+            }
+        }
+
+        function startMusicPlayback() {
+            const audioEl = document.getElementById('custom-audio-player');
+            if (state.music.customUrl && audioEl) {
+                if (audioEl.src !== state.music.customUrl) {
+                    audioEl.src = state.music.customUrl;
+                }
+                audioEl.volume = 0.55;
+                audioEl.play().then(() => {
+                    SmoothMusicEngine.stopSynth();
+                    setMusicUiState(true);
+                }).catch(() => {
+                    SmoothMusicEngine.startSynth();
+                    setMusicUiState(true);
+                });
+                return;
+            }
+
+            SmoothMusicEngine.startSynth();
+            setMusicUiState(true);
+        }
+
+        function pauseMusicPlayback() {
+            const audioEl = document.getElementById('custom-audio-player');
+            if (audioEl) {
+                try {
+                    audioEl.pause();
+                } catch (_) {}
+            }
+            SmoothMusicEngine.stopSynth();
+            setMusicUiState(false);
+        }
+
+        function toggleMusicPlayback() {
+            if (isMusicPlaying) {
+                pauseMusicPlayback();
+            } else {
+                startMusicPlayback();
+            }
+        }
+
+        async function handleAudioFileUpload(event) {
+            const file = event.target.files && event.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = async () => {
+                const dataUrl = String(reader.result || '');
+                state.music.customUrl = dataUrl;
+                state.music.title = file.name.replace(/\.[^/.]+$/, '') || 'Musik MP3 Kustom';
+
+                const audioEl = document.getElementById('custom-audio-player');
+                if (audioEl) {
+                    audioEl.src = dataUrl;
+                }
+                applyMusicLabelToUI();
+                startMusicPlayback();
+                await saveState({ notify: true });
+            };
+            reader.readAsDataURL(file);
+            event.target.value = '';
+        }
+
+        async function applyCustomAudioUrl() {
+            const input = document.getElementById('audio-url-input');
+            if (!input) return;
+            const url = input.value.trim();
+
+            state.music.customUrl = url;
+            state.music.title = url ? 'Musik Kustom (URL)' : 'Andra and The Backbone – Sempurna';
+
+            const audioEl = document.getElementById('custom-audio-player');
+            if (audioEl) {
+                audioEl.src = url;
+            }
+            applyMusicLabelToUI();
+            startMusicPlayback();
+            await saveState({ notify: true });
+        }
+
+        // ==================== MODAL PENGATURAN & TAB ====================
+        function openSettingsModal(defaultTab = 'guest') {
+            const modal = document.getElementById('settings-modal');
+            if (!modal) return;
+            refreshAllUI();
+            switchSettingsTab(defaultTab);
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            renderIconsSafe();
+        }
+
+        function closeSettingsModal() {
+            const modal = document.getElementById('settings-modal');
+            if (!modal) return;
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function switchSettingsTab(tabName) {
+            const tabs = ['guest', 'photos', 'gift', 'music'];
+            tabs.forEach((t) => {
+                const btn = document.getElementById(`tab-btn-${t}`);
+                const panel = document.getElementById(`tab-panel-${t}`);
+
+                if (btn) {
+                    if (t === tabName) {
+                        btn.className = 'py-3 px-1.5 text-center border-b-2 border-champagneGold text-softCharcoal bg-pureIvory truncate cursor-pointer';
+                    } else {
+                        btn.className = 'py-3 px-1.5 text-center border-b-2 border-transparent text-mutedStone hover:text-softCharcoal truncate cursor-pointer';
+                    }
+                }
+                if (panel) {
+                    if (t === tabName) {
+                        panel.classList.remove('hidden');
+                    } else {
+                        panel.classList.add('hidden');
+                    }
+                }
+            });
+            renderIconsSafe();
+        }
+
+        async function saveAndCloseModal() {
+            const guestInput = document.getElementById('input-guest-name');
+            if (guestInput) {
+                const typed = guestInput.value.trim();
+                state.guestName = typed || DEFAULT_STATE.guestName;
+            }
+            applyGuestNameToUI();
+            await saveState({ notify: true, syncUrl: true });
+            closeSettingsModal();
+        }
+
+        // ==================== LOGIKA TAB 1: TAMU & LINK ====================
+        function handleGuestNameInput(value) {
+            state.guestName = value.trim() || DEFAULT_STATE.guestName;
+            applyGuestNameToUI();
+            saveState({ notify: false, syncUrl: false });
+        }
+
+        function copySpecialGuestLink() {
+            const linkField = document.getElementById('generated-link-field');
+            const text = linkField ? linkField.value : buildGuestInviteLink(state.guestName);
+
+            if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+                navigator.clipboard.writeText(text).then(() => {
+                    showToast('Link khusus tamu berhasil disalin!');
+                }).catch(() => {
+                    fallbackCopyText(text, 'Link khusus tamu berhasil disalin!');
+                });
+            } else {
+                fallbackCopyText(text, 'Link khusus tamu berhasil disalin!');
+            }
+        }
+
+        function fallbackCopyText(text, toastMsg) {
+            try {
+                const temp = document.createElement('textarea');
+                temp.value = text;
+                temp.setAttribute('readonly', '');
+                temp.style.position = 'fixed';
+                temp.style.left = '-9999px';
+                document.body.appendChild(temp);
+                temp.select();
+                document.execCommand('copy');
+                document.body.removeChild(temp);
+                showToast(toastMsg);
+            } catch (_) {
+                showToast('Silakan salin teks secara manual.');
+            }
+        }
+
+        function sendInvitationViaWhatsApp() {
+            const guest = state.guestName || DEFAULT_STATE.guestName;
+            const link = buildGuestInviteLink(guest);
+            const message = `Assalamu'alaikum Wr. Wb.\nYth. *${guest}*\n\nTanpa mengurangi rasa hormat, kami mengundang Anda untuk hadir pada acara pernikahan kami:\n*Muhammad Akbar Fitradin & Lia Fitriani*\n\n• Akad Nikah: Jumat, 25 Desember 2026 (20.00 WIB)\n• Resepsi: Sabtu, 26 Desember 2026 (10.00 WIB)\n• Lokasi: Desa Lubuk Mayan, Kec. Rantau Pandan, Kab. Bungo\n\nBuka undangan digital:\n${link}`;
+            const waUrl = `https://wa.me/?text=${encodeURIComponent(message)}`;
+            window.open(waUrl, '_blank', 'noopener,noreferrer');
+        }
+
+        // ==================== LOGIKA TAB 2: FOTO & LIGHTBOX ====================
+        async function handlePortraitUpload(event, targetKey) {
+            const file = event.target.files && event.target.files[0];
+            if (!file) return;
+
+            try {
+                const compressed = await compressImageToDataUrl(file, 720, 0.72);
+                state.photos[targetKey] = compressed;
+                applyPhotosToUI();
+                await saveState({ notify: true });
+            } catch (_) {
+                showToast('Gagal memuat foto. Coba pilih file gambar lain.');
+            }
+            event.target.value = '';
+        }
+
+        async function handleGalleryFilesUpload(event) {
+            const files = event.target.files ? Array.from(event.target.files) : [];
+            if (files.length === 0) return;
+
+            if (!Array.isArray(state.photos.gallery)) {
+                state.photos.gallery = [];
+            }
+
+            for (const file of files) {
+                try {
+                    const compressed = await compressImageToDataUrl(file, 760, 0.7);
+                    state.photos.gallery.push({
+                        id: `photo-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+                        src: compressed
+                    });
+                } catch (_) {
+                    // Lewati file yang rusak
+                }
+            }
+
+            renderGalleryArea();
+            await saveState({ notify: true });
+            event.target.value = '';
+        }
+
+        async function deleteGalleryPhoto(index) {
+            if (!Array.isArray(state.photos.gallery) || index < 0 || index >= state.photos.gallery.length) {
+                return;
+            }
+            state.photos.gallery.splice(index, 1);
+            renderGalleryArea();
+            await saveState({ notify: true });
+        }
+
+        function openPhotoLightbox(index) {
+            const item = state.photos.gallery && state.photos.gallery[index];
+            const overlay = document.getElementById('lightbox-overlay');
+            const imgEl = document.getElementById('lightbox-image');
+            if (!item || !overlay || !imgEl) return;
+
+            imgEl.src = item.src;
+            overlay.classList.remove('hidden');
+            overlay.classList.add('flex');
+            renderIconsSafe();
+        }
+
+        function closePhotoLightbox() {
+            const overlay = document.getElementById('lightbox-overlay');
+            if (!overlay) return;
+            overlay.classList.add('hidden');
+            overlay.classList.remove('flex');
+        }
+
+        // ==================== LOGIKA TAB 3: BANK & E-WALLET ====================
+        function syncGiftProviderOptions() {
+            const catEl = document.getElementById('gift-category-select');
+            const provEl = document.getElementById('gift-provider-select');
+            if (!catEl || !provEl) return;
+
+            if (catEl.value === 'E-Wallet') {
+                provEl.innerHTML = `
+                    <option value="DANA">DANA</option>
+                    <option value="GoPay">GoPay</option>
+                    <option value="OVO">OVO</option>
+                    <option value="ShopeePay">ShopeePay</option>
+                    <option value="LinkAja">LinkAja</option>
+                `;
+            } else {
+                provEl.innerHTML = `
+                    <option value="BCA">Bank BCA</option>
+                    <option value="BRI">Bank BRI</option>
+                    <option value="Mandiri">Bank Mandiri</option>
+                    <option value="BNI">Bank BNI</option>
+                    <option value="BSI">Bank BSI</option>
+                    <option value="Bank Jambi">Bank Jambi</option>
+                `;
+            }
+        }
+
+        async function handleAddGiftAccount(event) {
+            event.preventDefault();
+            const catEl = document.getElementById('gift-category-select');
+            const provEl = document.getElementById('gift-provider-select');
+            const numEl = document.getElementById('gift-number-input');
+            const holderEl = document.getElementById('gift-holder-input');
+
+            const number = numEl ? numEl.value.trim() : '';
+            const holder = holderEl ? holderEl.value.trim() : '';
+            if (!number || !holder) return;
+
+            state.gifts.push({
+                id: `gift-${Date.now()}`,
+                category: catEl ? catEl.value : 'Bank',
+                provider: provEl ? provEl.value : 'Bank',
+                number,
+                holder
+            });
+
+            if (numEl) numEl.value = '';
+            if (holderEl) holderEl.value = '';
+
+            renderGiftCardsArea();
+            await saveState({ notify: true });
+        }
+
+        async function removeGiftAccount(index) {
+            if (!Array.isArray(state.gifts) || index < 0 || index >= state.gifts.length) return;
+            state.gifts.splice(index, 1);
+            renderGiftCardsArea();
+            await saveState({ notify: true });
+        }
+
+        function copyGiftNumber(index) {
+            const item = state.gifts && state.gifts[index];
+            if (!item) return;
+            const numText = String(item.number || '');
+
+            if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+                navigator.clipboard.writeText(numText).then(() => {
+                    showToast(`Nomor ${item.provider} berhasil disalin!`);
+                }).catch(() => {
+                    fallbackCopyText(numText, `Nomor ${item.provider} berhasil disalin!`);
+                });
+            } else {
+                fallbackCopyText(numText, `Nomor ${item.provider} berhasil disalin!`);
+            }
+        }
+
+        // ==================== LOGIKA BUKU TAMU ====================
+        async function handleWishSubmit(event) {
+            event.preventDefault();
+            const nameEl = document.getElementById('wish-sender-input');
+            const statusEl = document.getElementById('wish-status-select');
+            const msgEl = document.getElementById('wish-message-input');
+
+            const name = nameEl ? nameEl.value.trim() : '';
+            const message = msgEl ? msgEl.value.trim() : '';
+            const attendance = statusEl ? statusEl.value : 'Hadir';
+
+            if (!name || !message) return;
+
+            const nowText = new Date().toLocaleDateString('id-ID', {
+                day: 'numeric',
+                month: 'short',
+                year: 'numeric'
+            });
+
+            state.wishes.unshift({
+                id: `wish-${Date.now()}`,
+                name,
+                attendance,
+                message,
+                time: nowText
+            });
+
+            if (msgEl) msgEl.value = '';
+
+            renderWishesArea();
+            await saveState({ notify: true });
+        }
+
+        // ==================== BACKUP JSON & RESET ====================
+        function exportBackupJson() {
+            try {
+                const payload = {
+                    app: 'undangan-akbar-lia',
+                    version: 3,
+                    exportedAt: new Date().toISOString(),
+                    data: state
+                };
+                const jsonStr = JSON.stringify(payload, null, 2);
+                const blob = new Blob([jsonStr], { type: 'application/json' });
+                const url = URL.createObjectURL(blob);
+
+                const link = document.createElement('a');
+                link.href = url;
+                link.download = 'backup-undangan-akbar-lia.json';
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+
+                setTimeout(() => URL.revokeObjectURL(url), 1000);
+                showToast('File backup (.json) berhasil diunduh!');
+            } catch (_) {
+                showToast('Gagal mengekspor file backup.');
+            }
+        }
+
+        function importBackupJson(event) {
+            const file = event.target.files && event.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = async () => {
+                try {
+                    const parsed = JSON.parse(String(reader.result || ''));
+                    const rawData = parsed && parsed.data && typeof parsed.data === 'object' ? parsed.data : parsed;
+                    state = mergeWithDefaultState(rawData);
+                    refreshAllUI();
+                    await saveState({ notify: true, syncUrl: true });
+                } catch (_) {
+                    showToast('File backup JSON tidak valid.');
+                }
+            };
+            reader.readAsText(file);
+            event.target.value = '';
+        }
+
+        async function resetToDefaultState() {
+            state = cloneDeep(DEFAULT_STATE);
+            memoryFallbackState = cloneDeep(DEFAULT_STATE);
+
+            try {
+                if (window.localStorage) window.localStorage.removeItem(STORAGE_KEY);
+            } catch (_) {}
+            try {
+                if (window.sessionStorage) window.sessionStorage.removeItem(STORAGE_KEY);
+            } catch (_) {}
+            try {
+                if (typeof window.name === 'string' && window.name.startsWith(WINDOW_NAME_PREFIX)) {
+                    window.name = '';
+                }
+            } catch (_) {}
+
+            const audioEl = document.getElementById('custom-audio-player');
+            if (audioEl) {
+                audioEl.pause();
+                audioEl.src = '';
+            }
+
+            refreshAllUI();
+            await saveState({ notify: false, syncUrl: false });
+            updateSaveStatusIndicators('Tersimpan di Perangkat', false);
+            showToast('Data dikembalikan ke pengaturan awal!');
+        }
+
+        // ==================== INISIALISASI HALAMAN ====================
+        function initApp() {
+            loadState();
+            refreshAllUI();
+            startCountdownTimer();
+            renderIconsSafe();
+        }
+
+        document.addEventListener('DOMContentLoaded', initApp);
+        window.addEventListener('pageshow', () => {
+            loadState();
+            refreshAllUI();
+        });
+    </script>
+</body>
+</html>
